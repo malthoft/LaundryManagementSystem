@@ -24,7 +24,7 @@ describe("FS-005 — Pembuatan Order Kasir Baru (RQ-005)", () => {
       cy.get('select[name="dryerId"] option').its("length").should("be.gt", 1);
       cy.get('select[name="serviceId"] option').its("length").should("be.gt", 1);
     });
-    cy.screenshot("TC-E2E-FS05-01-modal-order-baru");
+    cy.screenshot("TC-E2E-FS05-01-modal-order-baru", { capture: "viewport" });
   });
 
   it("2. [TC-E2E-FS05-02] Validasi negatif BR-18: qty melebihi kapasitas terkecil pasangan mesin ditolak", () => {
@@ -39,7 +39,7 @@ describe("FS-005 — Pembuatan Order Kasir Baru (RQ-005)", () => {
       cy.contains('button[type="submit"]', "Simpan Order").click();
       cy.contains("Melebihi kapasitas mesin.").should("be.visible");
     });
-    cy.screenshot("TC-E2E-FS05-02-order-tolak-br18");
+    cy.screenshot("TC-E2E-FS05-02-order-tolak-br18", { capture: "viewport" });
   });
 
   it("3. [TC-E2E-FS05-03] Buat order kasir valid sampai modal verifikasi kwitansi dan konfirmasi simpan", () => {
@@ -58,15 +58,16 @@ describe("FS-005 — Pembuatan Order Kasir Baru (RQ-005)", () => {
     // Verifikasi Modal Kwitansi pra-simpan tampil
     cy.contains("Verifikasi Kwitansi Order").should("be.visible");
     cy.contains(PELANGGAN_UJI).should("be.visible");
-    cy.screenshot("TC-E2E-FS05-03a-verifikasi-kwitansi");
+    cy.screenshot("TC-E2E-FS05-03a-verifikasi-kwitansi", { capture: "viewport" });
 
     // Konfirmasi simpan order
     cy.contains('button[type="submit"]', "Konfirmasi & Buat Order").click();
 
-    // Verifikasi popup sukses & order masuk ke tabel
+    // Verifikasi popup sukses, modal tertutup, & order masuk ke tabel
     cy.contains("Order Berhasil Dibuat!", { timeout: 20000 }).should("be.visible");
-    cy.contains("td", PELANGGAN_UJI, { timeout: 20000 }).should("be.visible");
-    cy.screenshot("TC-E2E-FS05-03b-order-berhasil-dibuat");
+    cy.get("dialog[open]", { timeout: 15000 }).should("not.exist");
+    cy.contains("td", PELANGGAN_UJI, { timeout: 20000 }).scrollIntoView().should("be.visible");
+    cy.screenshot("TC-E2E-FS05-03b-order-berhasil-dibuat", { capture: "viewport" });
 
     // Clean state: batalkan order uji agar mesin & catatan pemasukan kembali bersih
     cy.contains("tr", PELANGGAN_UJI).first().within(() => {

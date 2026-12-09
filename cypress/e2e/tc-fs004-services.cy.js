@@ -19,7 +19,7 @@ describe("FS-004 — Manajemen Katalog Layanan & Tarif (RQ-004)", () => {
     cy.contains("h1", "Layanan & Add-on").should("be.visible");
     cy.contains("Tambah layanan").should("be.visible");
     cy.contains("Add-on").should("be.visible");
-    cy.screenshot("TC-E2E-FS04-01-katalog-layanan");
+    cy.screenshot("TC-E2E-FS04-01-katalog-layanan", { capture: "viewport" });
   });
 
   it("2. [TC-E2E-FS04-02] Validasi negatif BVA: harga layanan Rp 500 (< Rp 1.000) ditolak server", () => {
@@ -31,7 +31,7 @@ describe("FS-004 — Manajemen Katalog Layanan & Tarif (RQ-004)", () => {
       cy.contains('button[type="submit"]', "Tambah layanan").click();
       cy.contains("Harga minimal Rp 1.000").should("be.visible");
     });
-    cy.screenshot("TC-E2E-FS04-02-layanan-harga-ditolak");
+    cy.screenshot("TC-E2E-FS04-02-layanan-harga-ditolak", { capture: "viewport" });
   });
 
   it("3. [TC-E2E-FS04-03] CRUD E2E layanan: tambah layanan uji, verifikasi tampil, lalu hapus kembali", () => {
@@ -44,9 +44,10 @@ describe("FS-004 — Manajemen Katalog Layanan & Tarif (RQ-004)", () => {
       cy.contains('button[type="submit"]', "Tambah layanan").click();
     });
 
-    // 2) Verifikasi layanan tampil di tabel
-    cy.contains("td", NAMA_LAYANAN_UJI, { timeout: 15000 }).should("be.visible");
-    cy.screenshot("TC-E2E-FS04-03-layanan-ditambahkan");
+    // 2) Verifikasi modal tertutup penuh dan layanan tampil di tabel
+    cy.get("dialog[open]", { timeout: 15000 }).should("not.exist");
+    cy.contains("td", NAMA_LAYANAN_UJI, { timeout: 15000 }).scrollIntoView().should("be.visible");
+    cy.screenshot("TC-E2E-FS04-03-layanan-ditambahkan", { capture: "viewport" });
 
     // 3) Bersihkan kembali data uji agar database tetap rapi
     cy.contains("tr", NAMA_LAYANAN_UJI).within(() => {

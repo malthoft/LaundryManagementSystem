@@ -17,7 +17,7 @@ describe("FS-003 — Pemulihan Kata Sandi (RQ-003)", () => {
     cy.url().should("include", "/lupa-sandi");
     cy.get('input[name="username"]').should("be.visible");
     cy.contains('button[type="submit"]', "Kirim permintaan").should("be.visible");
-    cy.screenshot("TC-E2E-FS03-01-halaman-lupa-sandi");
+    cy.screenshot("TC-E2E-FS03-01-halaman-lupa-sandi", { capture: "viewport" });
   });
 
   it("2. [TC-E2E-FS03-02] Validasi negatif: username tidak terdaftar ditolak langsung oleh server", () => {
@@ -28,7 +28,7 @@ describe("FS-003 — Pemulihan Kata Sandi (RQ-003)", () => {
 
     cy.contains("Nama pengguna tidak ditemukan.", { timeout: 15000 }).should("be.visible");
     cy.url().should("include", "/lupa-sandi");
-    cy.screenshot("TC-E2E-FS03-02-lupa-sandi-tidak-ditemukan");
+    cy.screenshot("TC-E2E-FS03-02-lupa-sandi-tidak-ditemukan", { capture: "viewport" });
   });
 
   it("3. [TC-E2E-FS03-03] Proteksi token: akses /atur-sandi tanpa token menampilkan peringatan tautan tidak lengkap", () => {
@@ -36,6 +36,6 @@ describe("FS-003 — Pemulihan Kata Sandi (RQ-003)", () => {
     cy.contains("Penggantian sandi").should("be.visible");
     cy.contains("Tautan tidak lengkap.").should("be.visible");
     cy.contains('a[href="/lupa-sandi"]', "ajukan lupa sandi kembali").should("be.visible");
-    cy.screenshot("TC-E2E-FS03-03-atur-sandi-tanpa-token");
+    cy.screenshot("TC-E2E-FS03-03-atur-sandi-tanpa-token", { capture: "viewport" });
   });
 });

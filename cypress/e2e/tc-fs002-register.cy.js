@@ -20,7 +20,7 @@ describe("FS-002 — Pendaftaran Akun Admin (RQ-002)", () => {
     cy.get('input[name="sandi"]').should("be.visible");
     cy.get('input[name="ulangi"]').should("be.visible");
     cy.contains('button[type="submit"]', "Kirim pendaftaran").should("be.visible");
-    cy.screenshot("TC-E2E-FS02-01-halaman-register");
+    cy.screenshot("TC-E2E-FS02-01-halaman-register", { capture: "viewport" });
   });
 
   it("2. [TC-E2E-FS02-02] Validasi negatif: sandi < 6 karakter dan ulangi sandi tidak cocok ditolak server", () => {
@@ -35,6 +35,6 @@ describe("FS-002 — Pendaftaran Akun Admin (RQ-002)", () => {
     cy.contains("Sandi minimal 6 karakter").should("be.visible");
     cy.contains("Ulangan sandi tidak sama").should("be.visible");
     cy.url().should("include", "/register");
-    cy.screenshot("TC-E2E-FS02-02-register-validasi-gagal");
+    cy.screenshot("TC-E2E-FS02-02-register-validasi-gagal", { capture: "viewport" });
   });
 });

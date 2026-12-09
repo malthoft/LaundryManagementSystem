@@ -32,13 +32,15 @@ describe("FS-007 — Pemantauan Timer & Penyelesaian Order (RQ-007)", () => {
     cy.contains('button[type="submit"]', "Konfirmasi & Buat Order").click();
     cy.contains("Order Berhasil Dibuat!", { timeout: 20000 }).should("be.visible");
 
-    // Verifikasi muncul di Papan Timer beserta format hitung mundur MM:SS
+    // Verifikasi modal tertutup & muncul di Papan Timer beserta format hitung mundur MM:SS
+    cy.get("dialog[open]", { timeout: 15000 }).should("not.exist");
     cy.get("#papan-timer")
+      .scrollIntoView()
       .contains("li", PELANGGAN_TIMER, { timeout: 20000 })
       .should("be.visible")
       .invoke("text")
       .should("match", /\d{2}:\d{2}/);
-    cy.screenshot("TC-E2E-FS07-01-papan-timer-aktif");
+    cy.screenshot("TC-E2E-FS07-01-papan-timer-aktif", { capture: "viewport" });
 
     // 2) Selesaikan order langsung dari Papan Timer
     cy.get("#papan-timer")
@@ -51,7 +53,8 @@ describe("FS-007 — Pemantauan Timer & Penyelesaian Order (RQ-007)", () => {
     cy.get("#papan-timer").contains("li", PELANGGAN_TIMER, { timeout: 20000 }).should("not.exist");
     cy.contains("tr", PELANGGAN_TIMER, { timeout: 20000 })
       .first()
+      .scrollIntoView()
       .should("contain.text", "Selesai");
-    cy.screenshot("TC-E2E-FS07-02-order-selesai-mesin-bebas");
+    cy.screenshot("TC-E2E-FS07-02-order-selesai-mesin-bebas", { capture: "viewport" });
   });
 });

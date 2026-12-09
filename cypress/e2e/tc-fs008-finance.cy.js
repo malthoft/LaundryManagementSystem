@@ -22,7 +22,7 @@ describe("FS-008 — Pembukuan Arus Kas & Keuangan (RQ-008)", () => {
     cy.contains("Pengeluaran").should("be.visible");
     cy.contains("Netto").should("be.visible");
     cy.contains("a", "Ekspor PDF").should("be.visible");
-    cy.screenshot("TC-E2E-FS08-01-halaman-keuangan");
+    cy.screenshot("TC-E2E-FS08-01-halaman-keuangan", { capture: "viewport" });
   });
 
   it("2. [TC-E2E-FS08-02] Validasi negatif BVA: nominal transaksi Rp 499 (< Rp 500) ditolak server", () => {
@@ -35,7 +35,7 @@ describe("FS-008 — Pembukuan Arus Kas & Keuangan (RQ-008)", () => {
       cy.contains('button[type="submit"]', "Catat transaksi").click();
       cy.contains("Jumlah minimal Rp 500").should("be.visible");
     });
-    cy.screenshot("TC-E2E-FS08-02-kas-nominal-ditolak");
+    cy.screenshot("TC-E2E-FS08-02-kas-nominal-ditolak", { capture: "viewport" });
   });
 
   it("3. [TC-E2E-FS08-03] CRUD E2E transaksi kas: catat pengeluaran uji, verifikasi tampil, lalu hapus kembali", () => {
@@ -49,12 +49,14 @@ describe("FS-008 — Pembukuan Arus Kas & Keuangan (RQ-008)", () => {
       cy.contains('button[type="submit"]', "Catat transaksi").click();
     });
 
-    // 2) Verifikasi transaksi muncul di tabel Catatan kas
+    // 2) Verifikasi modal tertutup & transaksi muncul di tabel Catatan kas
+    cy.get("dialog[open]", { timeout: 15000 }).should("not.exist");
     cy.contains("tr", KET_TRANSAKSI_UJI, { timeout: 15000 })
+      .scrollIntoView()
       .should("be.visible")
       .and("contain.text", "Pengeluaran")
       .and("contain.text", "25.000");
-    cy.screenshot("TC-E2E-FS08-03-kas-transaksi-tercatat");
+    cy.screenshot("TC-E2E-FS08-03-kas-transaksi-tercatat", { capture: "viewport" });
 
     // 3) Bersihkan kembali catatan uji agar pembukuan toko tetap akurat
     cy.contains("tr", KET_TRANSAKSI_UJI).first().within(() => {

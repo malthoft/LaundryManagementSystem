@@ -17,7 +17,7 @@ describe("FS-001 — Autentikasi Masuk & Keluar (RQ-001)", () => {
     cy.url().should("include", "/login");
     cy.get('input[name="username"]').should("be.visible");
     cy.get('input[name="password"]').should("be.visible");
-    cy.screenshot("TC-E2E-FS01-01-login-guard");
+    cy.screenshot("TC-E2E-FS01-01-login-guard", { capture: "viewport" });
   });
 
   it("2. [TC-E2E-FS01-02] Login negatif: kredensial salah menampilkan pesan galat tanpa masuk dashboard", () => {
@@ -30,7 +30,7 @@ describe("FS-001 — Autentikasi Masuk & Keluar (RQ-001)", () => {
 
     cy.contains("Username atau sandi salah.", { timeout: 15000 }).should("be.visible");
     cy.url().should("include", "/login");
-    cy.screenshot("TC-E2E-FS01-02-login-gagal");
+    cy.screenshot("TC-E2E-FS01-02-login-gagal", { capture: "viewport" });
   });
 
   it("3. [TC-E2E-FS01-03] Login positif: kredensial Admin valid membuka halaman /dashboard", () => {
@@ -45,7 +45,7 @@ describe("FS-001 — Autentikasi Masuk & Keluar (RQ-001)", () => {
       cy.url({ timeout: 20000 }).should("include", "/dashboard");
       cy.contains("Selamat bekerja", { timeout: 20000 }).should("be.visible");
       cy.contains("Mesin tersedia").should("be.visible");
-      cy.screenshot("TC-E2E-FS01-03-dashboard-admin");
+      cy.screenshot("TC-E2E-FS01-03-dashboard-admin", { capture: "viewport" });
     });
   });
 
@@ -61,6 +61,6 @@ describe("FS-001 — Autentikasi Masuk & Keluar (RQ-001)", () => {
 
     cy.url({ timeout: 20000 }).should("include", "/login");
     cy.get('input[name="username"]').should("be.visible");
-    cy.screenshot("TC-E2E-FS01-04-logout-sukses");
+    cy.screenshot("TC-E2E-FS01-04-logout-sukses", { capture: "viewport" });
   });
 });
