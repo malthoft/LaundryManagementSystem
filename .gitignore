@@ -62,3 +62,6 @@ scripts/*.docx
 # Artefak hasil test (dibuat ulang tiap run)
 coverage/
 report/
+cypress/screenshots/
+cypress/videos/
+cypress.env.json

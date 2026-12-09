@@ -17,6 +17,8 @@ const konfigurasi = [
       ".agents/**",
       "coverage/**",
       "report/**",
+      "cypress/**",
+      "cypress.config.js",
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
